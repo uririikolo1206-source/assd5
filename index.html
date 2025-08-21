@@ -3,53 +3,124 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Sage Bomb—Nathan</title>
+  <title>Nathan Music</title>
   <style>
     body {
-        font-family:sans-serif;
-        background:#2d5a2c;
-        color:#214d3c;
-        display:flex;
-        align-items:center;
-        justify-content:center;
-        height:100vh;margin:0
+      font-family:sans-serif;
+      background:#2d5a2c;
+      color:#fff;
+      margin:0;
+      scroll-behavior:smooth;
+    }
+    header {
+      background:#214d3c;
+      padding:12px;
+      text-align:center;
+      position:sticky;
+      top:0;
+    }
+    nav a {
+      color:#fff;
+      margin:0 10px;
+      text-decoration:none;
+      font-weight:bold;
+    }
+    section {
+      padding:40px 20px;
+      max-width:800px;
+      margin:auto;
     }
     .card {
-        background:#28634f;
-        padding:20px;
-        border-radius:12px;
-        text-align:center;
-        max-width:340px
+      background:#28634f;
+      padding:20px;
+      border-radius:12px;
+      text-align:center;
     }
-    img {
-        width:100%;
-        border-radius:8px
+    img {width:100%;border-radius:8px;}
+    audio {width:100%;margin-top:12px;}
+    .download-btn {
+      display:inline-block;margin-top:12px;
+      padding:8px 12px;border-radius:8px;
+      text-decoration:none;background:#2563eb;color:#fff;
     }
-    audio {
-        width:100%;
-        margin-top:12px
-    }
-    a {
-        display:inline-block;
-        margin-top:12px;
-        padding:8px 12px;
-        border-radius:8px;
-        text-decoration:none;
-        background:#2563eb;color:#fff
+    .countdown {margin-top:12px;font-weight:700;}
+    ul {list-style:none;padding:0;}
+    li {background:#28634f;margin:10px 0;padding:12px;border-radius:8px;}
+    footer {
+      background:#214d3c;
+      text-align:center;
+      padding:15px;
+      font-size:0.9rem;
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h2>Sage Bomb</h2>
-    <img src="sage-mode.png" alt="Sage Bomb Cover">
-    <audio id="player" controls>
-      <source src="Sagebomb.mp3" type="audio/mpeg">
-      Your browser doesn't support audio.
-    </audio>
-        <div>
-        <a href="sage-mode.png" download>⬇ Download Track</a>
-        </div>
-  </div>
+  <header>
+    <nav>
+      <a href="#home">🏠 Home</a>
+      <a href="#about">🎵 About</a>
+      <a href="#tours">🎤 Tours</a>
+      <a href="#sagebomb">💿 Sage Bomb</a>
+    </nav>
+  </header>
+
+  <section id="home">
+    <h1>Welcome to Nathan’s Music</h1>
+    <p>This is the official hub for my projects, tracks, and tours.</p>
+  </section>
+
+  <section id="about">
+    <h1>About the Music</h1>
+    <p>My music blends stories, emotions, and culture. <b>Sage Bomb</b> is my latest release — a mix of rhythm and message.</p>
+  </section>
+
+  <section id="tours">
+    <h1>Upcoming Tours</h1>
+    <ul>
+      <li><strong>Lagos</strong> — Sept 10, 2025</li>
+      <li><strong>Abuja</strong> — Sept 17, 2025</li>
+      <li><strong>Accra</strong> — Oct 2, 2025</li>
+      <li><strong>London</strong> — Nov 15, 2025</li>
+    </ul>
+  </section>
+
+  <section id="sagebomb">
+    <h1>Sage Bomb</h1>
+    <div class="card">
+      <img src="sage-mode.png" alt="Sage Bomb Cover">
+      <audio id="player" controls>
+        <source src="Sagebomb.mp3" type="audio/mpeg">
+        Your browser doesn't support audio.
+      </audio>
+
+      <div id="countdown" class="countdown">Releases in: <span id="time">--:--:--</span></div>
+      <a id="downloadLink" class="download-btn" href="Sagebomb.mp3" download>⬇ Download Track</a>
+    </div>
+  </section>
+
+  <!-- COPYRIGHT FOOTER -->
+  <footer>
+    © 2025 Nathan Music. All rights reserved.
+  </footer>
+
+  <script>
+    const releaseDate = new Date('2025-08-25T12:00:00'); // change to your release time
+    const downloadLink = document.getElementById('downloadLink');
+    const timeBox = document.getElementById('time');
+
+    function pad(n){return String(n).padStart(2,'0');}
+    function update(){
+      const now=new Date(), diff=releaseDate-now;
+      if(diff<=0){timeBox.textContent='Available now';return;}
+      const s=Math.floor(diff/1000),
+            d=Math.floor(s/86400),
+            h=Math.floor(s%86400/3600),
+            m=Math.floor(s%3600/60),
+            sec=s%60;
+      timeBox.textContent=`${pad(d)}d:${pad(h)}h:${pad(m)}m:${pad(sec)}s`;
+    }
+    if(new Date()<releaseDate) setInterval(update,1000);
+    update();
+  </script>
 </body>
 </html>
